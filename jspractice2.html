@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bootstrap demo</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
+      crossorigin="anonymous"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      .button1 {
+        background-color: darkred;
+        color: white;
+        display: flex;
+        border: solid 1px darkred;
+        align-items: end;
+      }
+      .custom-color {
+        color: darkred;
+      }
+      .hidden {
+        display: none;
+      }
+      .filter-container {
+        text-align: center;
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="filter-container">
+      <button onclick="filterProducts('all')" class="btn button1">all</button>
+      <button onclick="filterProducts('cheapest')" class="btn button1">
+        cheapest
+      </button>
+      <button onclick="filterProducts('mostExpensive')" class="btn button1">
+        most Expensive
+      </button>
+    </div>
+    <a href="cart.html" class="btn button1 position-fixed top-0 end-0 m-3">
+      🛒 Cart
+      <span id="cart-counter">0</span>
+    </a>
+    <h1 id="__next" class="container mt-4"></h1>
+    <script>
+      const PRODUCTS = [
+        {
+          id: 1,
+          title: "Yves Saint Laurent Loveshine Lip Oil Stick",
+          price: 45.0,
+          img: "ysl1.jpg",
+        },
+        {
+          id: 2,
+          title: "Makeup Revolution Reloaded Eyeshadow",
+          price: 13.0,
+          img: "revolotion.jpg",
+        },
+        {
+          id: 3,
+          title:
+            "Sweet Cheeks Blush Trio No streaks or harsh transitions, just blendable",
+          price: 7.79,
+          img: "-sheglam-sweet-cheeks.jpeg",
+        },
+        {
+          id: 4,
+          title: "Multi-Fix Concealer And Color Corrector",
+          price: 11.39,
+          img: "consiler2.jpg",
+        },
+        {
+          id: 5,
+          title: "Floral Flush Blush Palette",
+          price: 11.3,
+          img: "blush.jpg",
+        },
+        {
+          id: 6,
+          title: "Enigma Sparkly Eyeshadow-Pure",
+          price: 3.59,
+          img: "highlighter.jpg",
+        },
+        {
+          id: 7,
+          title: "Baked Glow Setting Powder",
+          price: 7.19,
+          img: "pouder.jpg",
+        },
+        {
+          id: 8,
+          title: "Pink Ribbon Rose Blush",
+          price: 10.19,
+          img: "rose blush.jpg",
+        },
+      ];
+
+      const cart = [];
+      function createProducts() {
+        const container = document.getElementById("__next");
+        container.innerHTML = "";
+        const mainRow = document.createElement("div");
+        mainRow.classList.add(
+          "row",
+          "d-flex",
+          "justify-content-center",
+          "mb-md-4",
+          "mt-md-4"
+        );
+
+        PRODUCTS.forEach((product) => {
+          const col = document.createElement("div");
+          col.className = "col-md-3 col-sm-6 mb-4 product-item";
+          col.dataset.price = product.price;
+
+          const card = document.createElement("div");
+          card.className = `card h-100`;
+
+          const img = document.createElement("img");
+          img.className = "card-img-top img-fluid  p-0 m-0";
+          img.alt = product.title;
+          img.src = `./lib/img/${product.img}`;
+          card.appendChild(img);
+
+          const cardBody = document.createElement("div");
+          cardBody.className = "card-body d-flex flex-column";
+
+          const title = document.createElement("h5");
+          title.className = "card-title text fs-6";
+          title.textContent = product.title;
+
+          const price = document.createElement("p");
+          price.className = "card-text custom-color fs-6";
+          price.innerHTML = `<strong>Price: $${product.price.toFixed(
+            2
+          )}</strong>`;
+
+          const button = document.createElement("button");
+          button.className = "btn button1 ";
+          button.textContent = "Add to list";
+
+          button.addEventListener("click", () => {
+            cart.push(product.id);
+            updateCart();
+          });
+
+          cardBody.append(title, price, button);
+          card.append(img, cardBody);
+          col.appendChild(card);
+          mainRow.appendChild(col);
+        });
+
+        container.appendChild(mainRow);
+      }
+      function filterProducts(type) {
+        const allProducts = document.querySelectorAll(".product-item");
+        let minPrice = Infinity;
+        let maxPrice = -Infinity;
+        allProducts.forEach((product) => {
+          const price = parseFloat(product.dataset.price);
+          if (price < minPrice) minPrice = price;
+          if (price > maxPrice) maxPrice = price;
+        });
+        allProducts.forEach((product) => {
+          const price = parseFloat(product.dataset.price);
+          if (type === "all") {
+            product.classList.remove("hidden");
+          } else if (type === "cheapest") {
+            product.classList.toggle("hidden", price !== minPrice);
+          } else if (type === "mostExpensive") {
+            product.classList.toggle("hidden", price !== maxPrice);
+          }
+        });
+      }
+      createProducts();
+      let Cart = JSON.parse(Cookies.get("cart") || "[]");
+      function updateCart() {
+        const expiryDate = new Date();
+        expiryDate.setTime(expiryDate.getTime() + 2 * 60 * 1000);
+        Cookies.set("cart", JSON.stringify(cart), {
+          expires: expiryDate,
+          path: "/",
+        });
+        document.getElementById("cart-counter").textContent = Cart.length;
+      }
+      function addToCart(productId) {
+        cart.push(productId);
+        updateCart();
+
+        button.addEventListener("click", () => addToCart(product.id));
+      }
+      createProducts();
+    </script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+  </body>
+</html>

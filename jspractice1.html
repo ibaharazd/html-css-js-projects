@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bootstrap demo</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
+      crossorigin="anonymous"
+    />
+    <script
+      defer=""
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+    ></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      .custom-color {
+        color: #cc079a79;
+      }
+      .custom-color2 {
+        color: #cc079a79;
+      }
+      .bg-img {
+        background-image: url(./lib/img/spring1.webp);
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+      }
+      fieldset {
+        box-sizing: border-box;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 10px;
+        width: 800px;
+      }
+      input {
+        color: rgba(255, 255, 255, 0.5);
+        width: 100px;
+        margin-bottom: 10px;
+        border: 1px solid gray;
+      }
+      label {
+        margin-bottom: 10px;
+      }
+      .button {
+        background-color: rgba(213, 29, 213, 0.696);
+        color: rgb(249, 249, 249);
+      }
+      .button :hover {
+        background-color: rgba(223, 118, 223, 0.696);
+        color: rgb(249, 249, 249);
+      }
+    </style>
+  </head>
+  <body class="bg-img">
+    <div class="container">
+      <div class="row">
+        <div class="col-md">
+          <h2 class="text-center custom-color2">Welcome</h2>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md">
+          <div class="">
+            <h4 id="calender" class="custom-color p-3 mt-0"></h4>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="col-md d-flex position-relative"></div>
+        </div> -->
+
+      <div class="row">
+        <div class="col-md">
+          <div class="">
+            <form id="employeeForm">
+              <fieldset class="align-items-center">
+                <div>
+                  <label for="nameEmployee " class="custom-color"
+                    >employeeName:</label
+                  ><input
+                    id="nameEmployee"
+                    type="text"
+                    placeholder="name"
+                    required
+                    class="form-control"
+                  />
+                </div>
+                <div>
+                  <label for="gender" class="custom-color">Gender:</label
+                  ><input
+                    id="gender"
+                    type="text"
+                    placeholder="male/female"
+                    required
+                    class="form-control"
+                  />
+                </div>
+                <div>
+                  <label for="birthYear" class="custom-color">BirthYear:</label
+                  ><input
+                    id="birthYear"
+                    class="form-control"
+                    type="number"
+                    placeholder="year"
+                    required
+                    class="form-control"
+                  />
+                </div>
+                <div>
+                  <label for="Code" class="custom-color">Code:</label
+                  ><input
+                    id="Code"
+                    type="number"
+                    placeholder="123"
+                    required
+                    class="form-control"
+                  />
+                </div>
+                <div>
+                  <label for="Grade" class="custom-color">Grade:</label
+                  ><input
+                    id="Grade"
+                    type="number"
+                    placeholder="1-10"
+                    required
+                    class="form-control"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <button type="submit" class="btn button butt" onclick="Add()">
+                    Add
+                  </button>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      setInterval(() => {
+        const myDate = new Date();
+        let season;
+        const monthIndex = myDate.getMonth();
+
+        switch (monthIndex) {
+          case 0:
+          case 1:
+          case 2:
+            season = "winter";
+            break;
+          case 3:
+          case 4:
+          case 5:
+            season = "spring";
+            break;
+          case 6:
+          case 7:
+          case 8:
+            season = "summer";
+            break;
+          case 9:
+          case 10:
+          case 11:
+            season = "fall";
+            break;
+        }
+
+        let day;
+        const dayOfWeek = myDate.getDay();
+
+        switch (dayOfWeek) {
+          case 0:
+            day = "sunday";
+            break;
+          case 1:
+            day = "monday";
+            break;
+          case 2:
+            day = "tuesday";
+            break;
+          case 3:
+            day = "wednesday";
+            break;
+          case 4:
+            day = "thursday";
+            break;
+          case 5:
+            day = "friday";
+            break;
+          case 6:
+            day = "saturday";
+            break;
+        }
+
+        let monthName;
+
+        switch (monthIndex) {
+          case 0:
+            monthName = "january";
+            break;
+          case 1:
+            monthName = "february";
+            break;
+          case 2:
+            monthName = "march";
+            break;
+          case 3:
+            monthName = "april";
+            break;
+          case 4:
+            monthName = "may";
+            break;
+          case 5:
+            monthName = "june";
+            break;
+          case 6:
+            monthName = "july";
+            break;
+          case 7:
+            monthName = "august";
+            break;
+          case 8:
+            monthName = "september";
+            break;
+          case 9:
+            monthName = "october";
+            break;
+          case 10:
+            monthName = "november";
+            break;
+          case 11:
+            monthName = "december";
+            break;
+        }
+
+        const year = myDate.getFullYear();
+        const currentDate = myDate.getDate();
+
+        document.getElementById(
+          "calender"
+        ).innerHTML = `${season}, ${day}, ${currentDate}th, ${monthName}, ${year}, time:
+                           ${myDate.getHours().toString().padStart(2, "0")}:
+                           ${myDate.getMinutes().toString().padStart(2, "0")}:
+                           ${myDate.getSeconds().toString().padStart(2, "0")}`;
+      }, 1000);
+
+      const employeeForm = document.getElementById("employeeForm");
+      employeeForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        Add();
+      });
+
+      function Add() {
+        const employeeData = {
+          firstName: document.getElementById("nameEmployee").value,
+          gender: document.getElementById("gender").value,
+          birthYear: Number(document.getElementById("birthYear").value),
+          Code: Number(document.getElementById("Code").value),
+          Grade: Number(document.getElementById("Grade").value),
+        };
+
+        class Employee {
+          constructor(fName, gender, birthYear, Code, Grade) {
+            this.firstName = fName;
+            this.gender = gender;
+            this.birthYear = birthYear;
+            this.Code = Code;
+            this.Grade = Grade;
+          }
+          fullName() {
+            console.log(this.firstName);
+          }
+        }
+
+        const newEmployee = new Employee(
+          employeeData.firstName,
+          employeeData.gender,
+          employeeData.birthYear,
+          employeeData.Code,
+          employeeData.Grade
+        );
+
+        console.log(newEmployee);
+      }
+    </script>
+  </body>
+</html>
