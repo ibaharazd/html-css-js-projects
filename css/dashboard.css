@@ -1,0 +1,17 @@
+:root{
+
+    --primary:#FDF0F6;
+    --secondary:#951555;
+    --third:#771144;
+    --fourth:#1E0411;
+    --fifth:rgb(241, 167, 215);
+    
+    
+    }
+    a,h1,h2,h3,h4,.nav svg{ 
+        color: var(--primary);
+    }
+    
+
+    <nav class="navbar"><div class="container-fluid"><div class="collapse navbar-collapse"><div class="navbar-nav"><a class="nav-link" href="#">بانک داری شخصی</a><a class="nav-link" href="#">مشتریان برتر</a><a class="nav-link" href="#">اصناف و شرکت های کوچک</a><a class="nav-link" href="#">شرکت های کلان</a></div></nav>
+   
