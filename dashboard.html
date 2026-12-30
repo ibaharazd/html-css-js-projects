@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./lib/css/dashboard.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        display: flex;
+      }
+      .nav {
+        height: 100%;
+        width: 15%;
+        border: 1px solid gray;
+
+        background-color: var(--third);
+        position: fixed;
+      }
+      .nav div {
+        display: flex;
+
+        padding-left: 20px;
+        padding-bottom: 20px;
+        padding-top: 20px;
+      }
+      .nav div a {
+        text-decoration: none;
+        font-size: 18px;
+      }
+      h2 {
+        text-align: center;
+      }
+      .nav h4 {
+        font-size: 15px;
+        padding: 15px;
+      }
+      .nav .logout {
+        display: flex;
+        align-items: flex-end;
+        height: 85px;
+      }
+
+      .nav div:hover {
+        display: flex;
+        background-color: var(--fifth);
+        transition: 1s;
+      }
+      .active {
+        background-color: var(--fifth);
+      }
+      #container {
+        display: flex;
+        flex-direction: column;
+        width: 900px;
+
+        margin-left: 230px;
+      }
+      .header {
+        display: flex;
+        width: 100%;
+        height: 80px;
+
+        align-items: center;
+        justify-content: space-between;
+      }
+      .header-searchbox {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        border: 1px solid var(--fifth);
+        padding: 3px;
+        border-radius: 15px;
+        width: 250px;
+        background-color: var(--fifth);
+        height: 30px;
+        margin: 10px 0px 0px 10px;
+      }
+
+      .header-searchbox input {
+        flex: 2;
+        border: none;
+        outline: none;
+
+        font-size: 16px;
+        background-color: var(--fifth);
+      }
+      .header-searchbox .search-icon {
+        fill: #888;
+        cursor: pointer;
+      }
+      .header-svg {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin: 0px 5px 0px 800px;
+        color: var(--third);
+      }
+      .header-svg img {
+        padding: 25px;
+      }
+      .main {
+        display: flex;
+        margin: 30px;
+      }
+      .main p {
+        font-size: 25px;
+        color: var(--third);
+      }
+      .product {
+        display: flex;
+        flex-direction: column;
+
+        border: 2px solid gray;
+        width: 200px;
+        height: 320px;
+        border-radius: 10px;
+        margin: 50px 0px 0px 10px;
+        overflow: hidden;
+        background-color: rgba(14, 13, 13, 0.429);
+        color: aliceblue;
+      }
+      .img-fluid {
+        height: 200px;
+        padding: 0px;
+        width: 100%;
+        border-top-right-radius: 9px;
+        border-top-left-radius: 9px;
+      }
+
+      .product-body {
+        padding: 4px;
+      }
+      span {
+        color: gray;
+        text-decoration: line-through;
+      }
+      .discount-tag {
+        display: flex;
+        width: 100px;
+
+        top: 0px;
+        left: 0.5px;
+      }
+      #container.main.product h3,
+      h4,
+      span {
+        font-size: 20px;
+      }
+      section {
+        display: grid;
+        justify-content: center;
+        height: 100vh;
+        grid-template-areas:
+          "ysl dior kiko revelotion essense "
+          "y d k r e";
+
+        grid-gap: 20px 30px;
+        margin: 50px 10px 10px 100px;
+      }
+      .p-top {
+        margin-left: 40px;
+        font-size: 26px;
+        color: var(--third);
+      }
+      .ysl {
+        grid-area: ysl;
+      }
+      .dior {
+        grid-area: dior;
+      }
+      .kiko {
+        grid-area: kiko;
+      }
+      .revelotion {
+        grid-area: revelotion;
+      }
+      .essense {
+        grid-area: essense;
+      }
+      .y {
+        grid-area: y;
+      }
+      .d {
+        grid-area: d;
+      }
+      .k {
+        grid-area: k;
+      }
+      .r {
+        grid-area: r;
+      }
+      .e {
+        grid-area: e;
+      }
+      .product2 {
+        display: grid;
+        justify-content: center;
+        border: 3px solid rgb(0, 0, 0);
+        width: 200px;
+        height: 320px;
+        border-radius: 10px;
+
+        padding-left: 500px;
+        overflow: visible;
+        background-color: rgba(14, 13, 13, 0.429);
+        color: aliceblue;
+      }
+      .img-fluid2 {
+        height: 200px;
+        padding: 0px;
+        width: 100%;
+        border-top-right-radius: 9px;
+        border-top-left-radius: 9px;
+      }
+
+      .product-body2 {
+        padding: 4px;
+        background-color: var(--third);
+      }
+      span {
+        color: gray;
+        text-decoration: line-through;
+      }
+      .discount-tag {
+        display: flex;
+        width: 100px;
+
+        top: 0px;
+        left: 0.5px;
+      }
+      @media (max-width: 577px) {
+        .main {
+          display: grid;
+          grid-template-columns: auto auto;
+          padding: 0px;
+          margin: 10px;
+        }
+        .product {
+          margin: 50px 10px 0px 0px;
+        }
+        .product2 {
+          margin: 50px 25px 0px px;
+        }
+        section {
+          display: grid;
+          justify-content: center;
+
+          grid-template-columns: auto auto;
+          grid-template-areas:
+            "ysl dior" "kiko revelotion" "essense y"
+            " d k"
+            "r e";
+
+          justify-content: center;
+          height: 100vh;
+
+          grid-gap: 20px 30px;
+          margin: px px px px;
+        }
+
+        .nav {
+          display: none;
+          width: 15%;
+          flex-direction: column;
+        }
+        #container {
+          display: flex;
+          flex-direction: column;
+          width: 300px;
+
+          margin-left: 300px;
+        }
+        .header-svg {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin: 0px 2px 0px 15px;
+          color: var(--third);
+        }
+        .header-svg img {
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav">
+      <h2>CosmeticShop</h2>
+      <br />
+
+      <h4>Menu</h4>
+      <div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          fill="currentColor"
+          class="bi bi-house-door-fill"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5"
+          />
+        </svg>
+        <a href="./dashboard.html">Home</a>
+      </div>
+      <div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          class="bi bi-telephone-fill"
+          viewBox="0 0 16 16"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"
+          />
+        </svg>
+        <a href="./contact-me.html">Contact Me</a>
+      </div>
+      <div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          class="bi bi-text-paragraph"
+          viewBox="0 0 16 16"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M2 12.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m4-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5"
+          />
+        </svg>
+        <a href="./blog/index.html">blog</a>
+      </div>
+      <div class="active">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          class="bi bi-bag-heart-fill"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M11.5 4v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m0 6.993c1.664-1.711 5.825 1.283 0 5.132-5.825-3.85-1.664-6.843 0-5.132"
+          />
+        </svg>
+        <a href="./dashboard.html">Categoy</a>
+      </div>
+      <div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          class="bi bi-star-fill"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"
+          />
+        </svg>
+        <a href="#">Favorite</a>
+      </div>
+      <br />
+      <br />
+      <h4>Help & Support</h4>
+      <div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          class="bi bi-exclamation-circle"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"
+          />
+          <path
+            d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"
+          />
+        </svg>
+
+        <a href="#">Help & Center</a>
+      </div>
+      <div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          class="bi bi-gear"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"
+          />
+          <path
+            d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z"
+          />
+        </svg>
+        <a href="#">Setting</a>
+      </div>
+      <div class="logout">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          class="bi bi-box-arrow-left"
+          viewBox="0 0 16 16"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M6 12.5a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-8a.5.5 0 0 0-.5.5v2a.5.5 0 0 1-1 0v-2A1.5 1.5 0 0 1 6.5 2h8A1.5 1.5 0 0 1 16 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 5 12.5v-2a.5.5 0 0 1 1 0z"
+          />
+          <path
+            fill-rule="evenodd"
+            d="M.146 8.354a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L1.707 7.5H10.5a.5.5 0 0 1 0 1H1.707l2.147 2.146a.5.5 0 0 1-.708.708z"
+          />
+        </svg>
+        <a>Log out</a>
+      </div>
+    </div>
+    <div id="container">
+      <div class="header">
+        <div class="header-searchbox">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Search Product"
+          />
+          <svg
+            class="search-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            class="bi bi-search"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"
+            />
+          </svg>
+        </div>
+        <div class="header-svg">
+          <img src="./lib/img/chat-heart-fill.svg" />
+          <img src="./lib/img/bell-fill.svg" />
+          <img src="./lib/img/person-fill.svg" />
+          <p>Hi,Bahar</p>
+        </div>
+      </div>
+
+      <div class="main">
+        <p>Most Visited</p>
+        <br />
+        <div class="product">
+          <img class="img-fluid" src="./lib/img/ysl1.jpg" />
+          <div class="product-body">
+            <h3>
+              Yves Saint Laurent YSL<br />
+              Loveshine Lip Oil Stick
+            </h3>
+            <h4>Price:$45.00 <br />Sephora</h4>
+          </div>
+        </div>
+        <div class="product">
+          <img class="img-fluid" src="./lib/img/dior.webp" />
+          <img
+            src="./lib/img/pngtree-price-tag-with-the-discount-icon-vector-png-image_6686659.png"
+            class="discount-tag"
+          />
+          <div class="product-body">
+            <h3>CHRISTIAN DIOR dior Backstage Rosy Glow-1 Pink</h3>
+            <h4>Price:$35.59&nbsp;<span>$47</span></h4>
+          </div>
+        </div>
+        <div class="product">
+          <img class="img-fluid" src="./lib/img/kiko.jpg" />
+
+          <div class="product-body">
+            <h3>
+              Kiko MILANO - 3d Hydra Lipgloss 05 Softening lip gloss for a 3D
+              look
+            </h3>
+            <h4>Price:$13.00</h4>
+          </div>
+        </div>
+        <div class="product">
+          <img class="img-fluid" src="./lib/img/revolotion.jpg" />
+
+          <div class="product-body">
+            <h3>Makeup Revolution Reloaded Eyeshadow Palette - 0.52oz</h3>
+            <h4>Price:$13.00</h4>
+          </div>
+        </div>
+        <div class="product">
+          <img class="img-fluid" src="./lib/img/blackessense.webp" />
+
+          <div class="product-body">
+            <h3>Essence I Love Extreme Volume Mascara – Black</h3>
+            <h4>Price:$7.79</h4>
+          </div>
+        </div>
+      </div>
+      <div class="p-top">Products</div>
+      <section>
+        <div class="ysl" class="product2">
+          <img class="img-fluid2" src="./lib/img/ysl1.jpg" />
+          <div class="product-body2">
+            <h3>
+              Yves Saint Laurent YSL<br />
+              Loveshine Lip Oil Stick
+            </h3>
+            <h4>Price:$45.00 <br />Sephora</h4>
+            <hr />
+            <p>color:rosy brown nude<br />Benefits:Hydrating,Long wearing</p>
+            <p>get it by 2/12<br />30-day return policy</p>
+          </div>
+        </div>
+        <div class="dior" class="product2">
+          <img class="img-fluid2" src="./lib/img/dior.webp" />
+
+          <div class="product-body2">
+            <h3>CHRISTIAN DIOR dior Backstage Rosy Glow-1 Pink</h3>
+            <h4>Price:$35.59&nbsp;<span>$47</span></h4>
+            <hr />
+            <p>
+              Color:pink <br /><br />
+              Good pigmentation<br /><br />Free delivery
+            </p>
+          </div>
+        </div>
+        <div class="kiko" class="product2">
+          <img class="img-fluid2" src="./lib/img/kiko.jpg" />
+
+          <div class="product-body2">
+            <h3>
+              Kiko MILANO - 3d Hydra Lipgloss 05 Softening lip gloss for a 3D
+              look
+            </h3>
+            <h4>Price:$13.00</h4>
+            <hr />
+            <p>Color:Pearly Pink <br />Softening lip gloss for a 3D look</p>
+          </div>
+        </div>
+        <div class="revelotion" class="product2">
+          <img class="img-fluid2" src="./lib/img/revolotion.jpg" />
+
+          <div class="product-body2">
+            <h3>Makeup Revolution Reloaded Eyeshadow Palette - 0.52oz</h3>
+            <h4>Price:$13.00</h4>
+            <hr />
+            <p>
+              Color:Velvet rose <br /><br />features:Lightweight<br /><br />Good
+              pigmentation
+            </p>
+          </div>
+        </div>
+        <div class="essense" class="product2">
+          <img class="img-fluid2" src="./lib/img/blackessense.webp" />
+
+          <div class="product-body2">
+            <h3>Essence I Love Extreme Volume Mascara – Black</h3>
+            <h4>Price:$7.79</h4>
+            <hr />
+            <p>
+              Color:black<br /><br />Features: Large fiber brush for quick and
+              easy application
+            </p>
+          </div>
+        </div>
+        <div class="y" class="product2">
+          <img class="img-fluid2" src="./lib/img/ysl1.jpg" />
+          <div class="product-body2">
+            <h3>
+              Yves Saint Laurent YSL<br />
+              Loveshine Lip Oil Stick
+            </h3>
+            <h4>Price:$45.00 <br />Sephora</h4>
+            <hr />
+            <p>color:rosy brown nude<br />Benefits:Hydrating,Long wearing</p>
+            <p>get it by 2/12<br />30-day return policy</p>
+          </div>
+        </div>
+        <div class="d" class="product2">
+          <img class="img-fluid2" src="./lib/img/dior.webp" />
+
+          <div class="product-body2">
+            <h3>CHRISTIAN DIOR dior Backstage Rosy Glow-1 Pink</h3>
+            <h4>Price:$35.59&nbsp;<span>$47</span></h4>
+            <hr />
+            <p>
+              Color:pink <br /><br />
+              Good pigmentation<br /><br />Free delivery
+            </p>
+          </div>
+        </div>
+        <div class="k" class="product2">
+          <img class="img-fluid2" src="./lib/img/kiko.jpg" />
+
+          <div class="product-body2">
+            <h3>
+              Kiko MILANO - 3d Hydra Lipgloss 05 Softening lip gloss for a 3D
+              look
+            </h3>
+            <h4>Price:$13.00</h4>
+            <hr />
+            <p>Color:Pearly Pink <br />Softening lip gloss for a 3D look</p>
+          </div>
+        </div>
+        <div class="r" class="product2">
+          <img class="img-fluid2" src="./lib/img/revolotion.jpg" />
+
+          <div class="product-body2">
+            <h3>Makeup Revolution Reloaded Eyeshadow Palette - 0.52oz</h3>
+            <h4>Price:$13.00</h4>
+            <hr />
+            <p>
+              Color:Velvet rose <br /><br />features:Lightweight<br /><br />Good
+              pigmentation
+            </p>
+          </div>
+        </div>
+        <div class="e" class="product2">
+          <img class="img-fluid2" src="./lib/img/blackessense.webp" />
+
+          <div class="product-body2">
+            <h3>Essence I Love Extreme Volume Mascara – Black</h3>
+            <h4>Price:$7.79</h4>
+            <hr />
+            <p>
+              Color:black<br /><br />Features: Large fiber brush for quick and
+              easy application
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

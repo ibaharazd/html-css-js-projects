@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      #menu:not(li:hover ul) {
+        position: fixed;
+        top: 0;
+        width: 50%;
+        text-align: center;
+        background-color: #fdf0f6;
+        margin-left: 310px;
+        border: 1px solid #fdf0f6;
+        border-radius: 10px;
+        padding: 2px;
+      }
+      ul {
+        list-style-type: none;
+      }
+      #menu > li {
+        float: left;
+      }
+      li a {
+        display: block;
+        color: #951555;
+
+        width: 150px;
+        height: 40px;
+        line-height: 50px;
+        text-align: center;
+        text-decoration: none;
+      }
+      li a:hover {
+        background-color: #b9b4b4;
+        border: 1px solid #b9b4b4;
+        border-radius: 10px;
+        transition: 0.3s;
+      }
+      #menu ul {
+        display: none;
+      }
+      #menu > li:hover ul {
+        display: block;
+      }
+      .h {
+        color: #fdf0f6;
+        clear: both;
+        padding-top: 100px;
+        font-size: 50px;
+        text-shadow: -1px 5px 12px #d2649a;
+        text-align: center;
+      }
+
+      body {
+        background-color: #771144;
+      }
+      .home {
+        color: #951555;
+      }
+      .practic {
+        position: absolute;
+        background-color: #fdf0f6;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <ul id="menu">
+      <li>
+        <a class="home" href="./index.html"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="23"
+            height="23"
+            fill="currentColor"
+            class="bi bi-house-door-fill"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5"
+            /></svg
+        ></a>
+      </li>
+      <li>
+        <a href="about-me.html"><strong>About Me</strong></a>
+      </li>
+      <li>
+        <a href="blog/"><strong>Practice</strong></a>
+        <ul class="practic">
+          <li><a href="blog/post-01.html">practice 1</a></li>
+          <li><a href="./samannetbank.html">practice 2</a></li>
+          <li><a href="./jspractice1.html">practice 3</a></li>
+          <li><a href="./jspractice2.html">practice 4</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="contact-me.html"><strong>Contact Me</strong></a>
+      </li>
+      <li>
+        <a href="login.html"><strong>login</strong></a>
+      </li>
+    </ul>
+
+    <h1 class="h">welcome!</h1>
+    <!--<figure>
+      <object
+        type="image/svg+xml"
+        data="https://cdn.svgator.com/images/2023/12/animated-apple-character.svg"
+        alt="Animated apple character"
+        img=""
+        width="100%"
+      >
+        <img
+          src="https://cdn.svgator.com/images/2023/12/animated-apple-character.svg"
+          alt="Animated apple character"
+          class="lightense-target"
+        />
+      </object>
+    <figcaption>
+        Animated apple character - Made by
+        <a href="https://dribbble.com/imesaros">Ivan Mesaros</a> &amp; Animation
+        by SVGator
+      </figcaption>
+    </figure>-->
+  </body>
+</html>
